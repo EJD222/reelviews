@@ -40,7 +40,7 @@ You need [Node.js](https://nodejs.org) and npm.
 
 ```sh
 git clone https://github.com/EJD222/reelviews.git
-cd reelviews/modulejsx
+cd reelviews
 npm install
 npm start
 ```
