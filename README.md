@@ -16,12 +16,14 @@
 - [About](#about-the-project)
 - [Built With](#built-with)
 - [Getting Started](#getting-started)
+- [Project Structure](#project-structure)
+- [Conventions](#conventions)
 - [Collaborators](#collaborators)
 - [Copyright](#copyright-and-disclaimer)
 
 ## About The Project
 
-Reelviews was the final requirement for the PDC20 course (BSIT, Year 3) at Angeles University Foundation. It has a home page, a review blog with individual posts, an about page and a contact form.
+Reelviews was the final requirement for the PDC20 course (BSIT, Year 3) at Angeles University Foundation. It has a home page, a blog where you can write posts, an about page and a contact form.
 
 The login screen is for demonstration only: any username and password will work.
 
@@ -29,23 +31,54 @@ The login screen is for demonstration only: any username and password will work.
 
 | Area | Technology |
 | --- | --- |
-| Frontend | React 18, React Router |
-| Styling | CSS, Bootstrap Icons |
+| Frontend | React 18, React Router, Vite |
+| Styling | CSS, Bootstrap 4, Bootstrap Icons |
+| Testing | Vitest, Testing Library |
 | Contact form | EmailJS |
 | Hosting | GitHub Pages |
 
 ## Getting Started
 
-You need [Node.js](https://nodejs.org) and npm.
+You need [Node.js](https://nodejs.org) 24 (see `.nvmrc`) and npm.
 
 ```sh
 git clone https://github.com/EJD222/reelviews.git
-cd reelviews/modulejsx
+cd reelviews
 npm install
 npm start
 ```
 
-Then open http://localhost:3000.
+Then open http://localhost:5173/reelviews/.
+
+| Command | What it does |
+| --- | --- |
+| `npm start` | Start the development server |
+| `npm test` | Run the tests |
+| `npm run lint` | Check the code with ESLint |
+| `npm run format` | Format the code with Prettier |
+| `npm run build` | Build for production into `dist/` |
+| `npm run deploy` | Build and publish to GitHub Pages |
+
+## Project Structure
+
+```
+src/
+  assets/images/   Images used by the app
+  components/      UI shared between pages
+  config/          Third-party service settings
+  data/            Static content (reviews, team)
+  features/        Code belonging to one feature, such as the blog
+  pages/           One component per route
+  styles/          Global stylesheets, ordered by styles/index.css
+  test/            Test setup
+```
+
+## Conventions
+
+- Components: `PascalCase.jsx`, one per file, default export.
+- Other modules: `camelCase.js`. Stylesheets: `kebab-case.css`.
+- Put repeated content in `data/` and render it from there.
+- Commits follow [Conventional Commits](https://www.conventionalcommits.org).
 
 ## Collaborators
 
